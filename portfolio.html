@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chirayu C Reddy — AI Builder</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --background: 0 0% 100%;
+    --foreground: 210 14% 17%;
+    --primary: 210 14% 17%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --muted-foreground: 184 5% 45%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:hsl(var(--background));
+    color:hsl(var(--foreground));
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  .font-display{font-family:'Instrument Serif',serif;}
+  .accent{color:hsl(234 100% 84%);}
+  .bg-accent{background:hsl(var(--accent));}
+
+  /* bokeh parallax field */
+  #bokeh-field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .bokeh{position:absolute;border-radius:50%;filter:blur(1px);transition:transform 0.2s ease-out;opacity:0.5;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .section-line{border-top:1px solid hsl(var(--border));}
+
+  .content-sections{
+    --foreground: 0 0% 100%;
+    --muted-foreground: 0 0% 88%;
+    --border: 0 0% 100%;
+    color: hsl(var(--foreground));
+  }
+  .content-sections h1, .content-sections h2, .content-sections h3, .content-sections p, .content-sections span, .content-sections a{
+    text-shadow: 0 2px 16px rgba(0,0,0,0.45);
+  }
+  .content-sections .section-line{border-top-color:hsl(0 0% 100% / 0.2);}
+
+  ::selection{background:hsl(var(--accent) / 0.2);}
+
+  @media (prefers-reduced-motion: reduce){
+    .bokeh{transition:none;}
+    .reveal{transition:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<video id="bg-video" autoplay muted loop playsinline
+  style="position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.08);transition:transform 0.3s ease-out;"
+  src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260319_015952_e1deeb12-8fb7-4071-a42a-60779fc64ab6.mp4">
+</video>
+<div style="position:fixed;inset:0;z-index:0;background:linear-gradient(180deg, hsl(210 14% 6% / 0.55), hsl(210 14% 6% / 0.4) 40%, hsl(210 14% 6% / 0.65));"></div>
+
+<!-- HERO -->
+<div style="position:relative;min-height:100vh;">
+  <div id="bokeh-field"></div>
+
+  <!-- NAVBAR -->
+  <nav class="relative z-10 flex items-center justify-between px-6 md:px-12 lg:px-20 py-5">
+    <span class="font-display text-3xl md:text-4xl tracking-tight" style="color:#fff">Chirayu C Reddy</span>
+    <div class="hidden md:flex items-center gap-8 text-sm" style="color:rgba(255,255,255,0.75)">
+      <a href="#about" class="hover:text-white transition-colors">About</a>
+      <a href="#education" class="hover:text-white transition-colors">Education</a>
+      <a href="#work" class="hover:text-white transition-colors">Work</a>
+      <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+      <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+      <a href="#leadership" class="hover:text-white transition-colors">Leadership</a>
+      <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+    </div>
+    <a href="#contact" class="rounded-full px-5 py-2 text-sm font-medium" style="background:#fff;color:hsl(var(--primary))">Get in touch</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative z-10 min-h-[85vh] flex flex-col items-center justify-center text-center px-6">
+    <div class="reveal in inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm mb-6" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.85)">
+      Bengaluru, India · Open to opportunities
+    </div>
+    <h1 class="reveal in font-display text-5xl md:text-6xl lg:text-[5rem] leading-[0.95] tracking-tight max-w-3xl" style="color:#fff;transition-delay:0.1s">
+      Building <span class="italic accent">intelligent</span> systems, one careful frame at a time.
+    </h1>
+    <p class="reveal in mt-5 text-base md:text-lg max-w-[650px] leading-relaxed" style="color:rgba(255,255,255,0.8);transition-delay:0.2s">
+      AI/ML engineer building applied AI products, currently working as an AI Builder at ANSR. Computer vision background, a growing product sense, and a photographer's eye for detail.
+    </p>
+    <div class="reveal in mt-7 flex items-center gap-3" style="transition-delay:0.3s">
+      <a href="https://linkedin.com/in/chirayu-c-reddy-4a14a8272/" target="_blank" class="rounded-full px-6 py-3 text-sm font-medium" style="background:#fff;color:hsl(var(--primary))">LinkedIn ↗</a>
+    </div>
+  </section>
+</div>
+
+<div class="relative z-10 content-sections" style="background:hsl(0 0% 8% / 0.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);">
+
+<!-- ABOUT -->
+<section id="about" class="relative z-10 section-line px-6 md:px-12 lg:px-20 py-20 max-w-4xl mx-auto">
+  <p class="reveal text-sm uppercase tracking-widest mb-4" style="color:hsl(234 100% 84%);font-weight:600">About</p>
+  <p class="font-display text-3xl md:text-4xl leading-snug reveal">
+    B.E. graduate in Artificial Intelligence & Machine Learning from CMR Institute of Technology, Bengaluru. I like turning messy, ambiguous problems into working AI products.
+  </p>
+  <p class="reveal mt-6 text-base md:text-lg leading-relaxed" style="color:hsl(var(--muted-foreground))">
+    Outside of work, you'll usually find me exploring something new. I enjoy trekking, sketching whatever catches my attention, and taking long drives around the city when the roads are quiet. One of my favorite ways to unwind is discovering hidden lakes and peaceful spots away from the crowds.
+  </p>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="relative z-10 section-line px-6 md:px-12 lg:px-20 py-20 max-w-4xl mx-auto">
+  <p class="reveal text-sm uppercase tracking-widest mb-10" style="color:hsl(234 100% 84%);font-weight:600">Education</p>
+
+  <div class="reveal flex flex-col md:flex-row md:items-baseline justify-between gap-1 py-6 border-b" style="border-color:hsl(var(--border))">
+    <div>
+      <h3 class="font-display text-2xl">B.E. — Artificial Intelligence & Machine Learning</h3>
+      <p class="text-sm mt-1" style="color:hsl(var(--muted-foreground))">CMR Institute of Technology, Bengaluru · CGPA 8.05</p>
+    </div>
+    <span class="text-sm whitespace-nowrap" style="color:hsl(var(--muted-foreground))">2022 – 2026</span>
+  </div>
+
+  <div class="reveal flex flex-col md:flex-row md:items-baseline justify-between gap-1 py-6 border-b" style="border-color:hsl(var(--border))">
+    <div>
+      <h3 class="font-display text-2xl">Class XII — Science (PCMC)</h3>
+      <p class="text-sm mt-1" style="color:hsl(var(--muted-foreground))">CMR PU College, ITPL, Bengaluru · 81%</p>
+    </div>
+    <span class="text-sm whitespace-nowrap" style="color:hsl(var(--muted-foreground))">2020 – 2022</span>
+  </div>
+
+  <div class="reveal flex flex-col md:flex-row md:items-baseline justify-between gap-1 py-6">
+    <div>
+      <h3 class="font-display text-2xl">Class X — ICSE</h3>
+      <p class="text-sm mt-1" style="color:hsl(var(--muted-foreground))">The Brigade School, Bengaluru · 82%</p>
+    </div>
+    <span class="text-sm whitespace-nowrap" style="color:hsl(var(--muted-foreground))">2020</span>
+  </div>
+</section>
+
+<!-- WORK EXPERIENCE -->
+<section id="work" class="relative z-10 section-line px-6 md:px-12 lg:px-20 py-20 max-w-4xl mx-auto">
+  <p class="reveal text-sm uppercase tracking-widest mb-10" style="color:hsl(234 100% 84%);font-weight:600">Experience</p>
+
+  <div class="reveal flex flex-col md:flex-row md:items-baseline justify-between gap-1 py-6 border-b" style="border-color:hsl(var(--border))">
+    <div>
+      <h3 class="font-display text-2xl">AI Builder, ANSR</h3>
+      <p class="text-sm mt-1" style="color:hsl(var(--muted-foreground))">Building GCCScope — an AI-powered GCC Readiness Advisor. System prompt design, rubric architecture, agent orchestration.</p>
+    </div>
+    <span class="text-sm whitespace-nowrap font-medium accent">Currently Working</span>
+  </div>
+
+  <div class="reveal flex flex-col md:flex-row md:items-baseline justify-between gap-1 py-6 border-b" style="border-color:hsl(var(--border))">
+    <div>
+      <h3 class="font-display text-2xl">ML Intern, Hindustan Aeronautics Limited</h3>
+      <p class="text-sm mt-1" style="color:hsl(var(--muted-foreground))">Applied machine learning work in an aerospace R&D setting.</p>
+    </div>
+    <span class="text-sm whitespace-nowrap" style="color:hsl(var(--muted-foreground))">Jan – May 2026</span>
+  </div>
+
+  <div class="reveal flex flex-col md:flex-row md:items-baseline justify-between gap-1 py-6">
+    <div>
+      <h3 class="font-display text-2xl">AI / OCR Research Intern, Perfecter.AI</h3>
+      <p class="text-sm mt-1" style="color:hsl(var(--muted-foreground))">Remote research role focused on OCR and applied AI.</p>
+    </div>
+    <span class="text-sm whitespace-nowrap" style="color:hsl(var(--muted-foreground))">Sep – Oct 2025</span>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="relative z-10 section-line px-6 md:px-12 lg:px-20 py-20 max-w-4xl mx-auto">
+  <p class="reveal text-sm uppercase tracking-widest mb-10" style="color:hsl(234 100% 84%);font-weight:600">Projects</p>
+  <div class="grid gap-6">
+    <div class="reveal rounded-2xl p-6" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">
+      <h3 class="font-display text-2xl mb-2">AI Coach for Valorant</h3>
+      <p class="text-sm leading-relaxed" style="color:hsl(var(--muted-foreground))">An AI coaching assistant for Valorant players. It pulls your match data through Riot's API and uses a RAG pipeline to give personalized tips on what to improve — like a coach who's actually watched your games.</p>
+    </div>
+    <div class="reveal rounded-2xl p-6" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">
+      <h3 class="font-display text-2xl mb-2">AI-Powered Support Ticket Analysis System</h3>
+      <p class="text-sm leading-relaxed" style="color:hsl(var(--muted-foreground))">A tool that reads incoming customer support tickets and automatically sorts, prioritizes, and summarizes them using an LLM — so support teams instantly know what needs attention first.</p>
+    </div>
+    <div class="reveal rounded-2xl p-6" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">
+      <h3 class="font-display text-2xl mb-2">Attendance & Efficiency Management System</h3>
+      <p class="text-sm leading-relaxed" style="color:hsl(var(--muted-foreground))">A facial-recognition based attendance system that marks people present just by recognizing their face — removing manual roll calls and making attendance tracking effortless.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="relative z-10 section-line px-6 md:px-12 lg:px-20 py-20 max-w-4xl mx-auto">
+  <p class="reveal text-sm uppercase tracking-widest mb-10" style="color:hsl(234 100% 84%);font-weight:600">Skills</p>
+  <div class="reveal flex flex-wrap gap-3">
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Python</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">SQL</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">TensorFlow</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">PyTorch</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">OpenCV</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Scikit-learn</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">FastAPI</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">n8n</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Git</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">GitHub</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">REST APIs</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Pandas</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">NumPy</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Jupyter Notebook</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Google AI Studio</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">OpenAI API</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Prompt Engineering</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">AI Agents</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Computer Vision</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Machine Learning</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Generative AI</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Data Analysis</span>
+    <span class="rounded-full px-4 py-2 text-sm" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">Workflow Automation</span>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" class="relative z-10 section-line px-6 md:px-12 lg:px-20 py-20 max-w-4xl mx-auto">
+  <p class="reveal text-sm uppercase tracking-widest mb-10" style="color:hsl(234 100% 84%);font-weight:600">Leadership</p>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="reveal rounded-2xl p-6" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">
+      <h3 class="font-display text-xl mb-1">Literary Secretary</h3>
+      <p class="text-sm" style="color:hsl(var(--muted-foreground))">Student Council, 2024–25</p>
+    </div>
+    <div class="reveal rounded-2xl p-6" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">
+      <h3 class="font-display text-xl mb-1">Sponsorship Head</h3>
+      <p class="text-sm" style="color:hsl(var(--muted-foreground))">CULTURA '25 — secured 15+ sponsors, 1,500+ registrations</p>
+    </div>
+    <div class="reveal rounded-2xl p-6" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">
+      <h3 class="font-display text-xl mb-1">Core Member</h3>
+      <p class="text-sm" style="color:hsl(var(--muted-foreground))">IRIS Photography Club</p>
+    </div>
+    <div class="reveal rounded-2xl p-6" style="background:hsl(0 0% 100% / 0.1);border:1px solid hsl(0 0% 100% / 0.15)">
+      <h3 class="font-display text-xl mb-1">House Vice-Captain → Captain</h3>
+      <p class="text-sm" style="color:hsl(var(--muted-foreground))">School house leadership</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="relative z-10 section-line px-6 md:px-12 lg:px-20 py-24 text-center">
+  <p class="reveal text-sm uppercase tracking-widest mb-4" style="color:hsl(234 100% 84%);font-weight:600">Contact</p>
+  <h2 class="reveal font-display text-4xl md:text-5xl mb-8">Let's build something.</h2>
+  <div class="reveal flex flex-wrap items-center justify-center gap-4 text-sm">
+    <a href="mailto:chirayucreddy@gmail.com" class="rounded-full px-5 py-2.5 border hover:bg-white/10 transition-colors" style="border-color:hsl(var(--border))">chirayucreddy@gmail.com</a>
+    <a href="https://linkedin.com/in/chirayu-c-reddy-4a14a8272/" target="_blank" class="rounded-full px-5 py-2.5 border hover:bg-white/10 transition-colors" style="border-color:hsl(var(--border))">LinkedIn</a>
+    <a href="https://github.com/chirayu-creddy" target="_blank" class="rounded-full px-5 py-2.5 border hover:bg-white/10 transition-colors" style="border-color:hsl(var(--border))">GitHub</a>
+    <a href="https://instagram.com/chirayu_creddy" target="_blank" class="rounded-full px-5 py-2.5 border hover:bg-white/10 transition-colors" style="border-color:hsl(var(--border))">Instagram — @chirayu_creddy</a>
+  </div>
+  <p class="mt-16 text-xs" style="color:hsl(var(--muted-foreground))">Bengaluru, India</p>
+</section>
+
+</div>
+
+<script>
+  // Bokeh parallax field — dots drift opposite cursor movement at varying depth for a lens-blur feel
+  const field = document.getElementById('bokeh-field');
+  const dots = [];
+  const COUNT = 18;
+  for(let i=0;i<COUNT;i++){
+    const d = document.createElement('div');
+    const size = 40 + Math.random()*140;
+    const depth = 0.3 + Math.random()*1.4; // parallax strength
+    d.className = 'bokeh';
+    d.style.width = size+'px';
+    d.style.height = size+'px';
+    d.style.left = Math.random()*100+'vw';
+    d.style.top = Math.random()*100+'vh';
+    d.style.background = Math.random() > 0.5
+      ? `hsl(239 84% 67% / ${0.06 + Math.random()*0.1})`
+      : `hsl(210 14% 17% / ${0.03 + Math.random()*0.05})`;
+    d.dataset.depth = depth;
+    field.appendChild(d);
+    dots.push(d);
+  }
+  const bgVideo = document.getElementById('bg-video');
+  let mx = window.innerWidth/2, my = window.innerHeight/2;
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animate(){
+    const cx = window.innerWidth/2, cy = window.innerHeight/2;
+    const dx = (mx - cx)/cx, dy = (my - cy)/cy;
+    dots.forEach(d=>{
+      const depth = parseFloat(d.dataset.depth);
+      d.style.transform = `translate(${dx*depth*30}px, ${dy*depth*30}px)`;
+    });
+    if(bgVideo) bgVideo.style.transform = `scale(1.08) translate(${dx*-12}px, ${dy*-12}px)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // scroll reveal
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
